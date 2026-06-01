@@ -1,3 +1,4 @@
+from typing import List, Optional
 #!/usr/bin/env python3
 """
 计算机体系结构会议截止日期查询工具。
@@ -94,7 +95,7 @@ def get_next_deadline(conf: dict, after_date: datetime) -> dict:
     }
 
 
-def format_markdown(deadlines: list[dict]) -> str:
+def format_markdown(deadlines: List[dict]) -> str:
     """将截止日期格式化为 Markdown。"""
     now = datetime.now()
     lines = [

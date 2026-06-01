@@ -14,6 +14,7 @@ import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
+from typing import List, Optional
 
 
 ARXIV_API = "http://export.arxiv.org/api/query"
@@ -29,7 +30,7 @@ CONFERENCES = {
 }
 
 
-def build_query(keywords: str, categories: list[str] = None, years: int = 5) -> str:
+def build_query(keywords: str, categories: List[str] = None, years: int = 5) -> str:
     """构建 arXiv API 查询字符串。"""
     if categories is None:
         categories = ARCH_CATEGORIES
@@ -49,7 +50,7 @@ def build_query(keywords: str, categories: list[str] = None, years: int = 5) -> 
     return query
 
 
-def fetch_papers(query: str, max_results: int = 50, years: int = 5) -> list[dict]:
+def fetch_papers(query: str, max_results: int = 50, years: int = 5) -> List[dict]:
     """从 arXiv API 获取论文。"""
     params = {
         "search_query": query,
@@ -109,7 +110,7 @@ def fetch_papers(query: str, max_results: int = 50, years: int = 5) -> list[dict
     return papers
 
 
-def format_markdown(papers: list[dict], query: str) -> str:
+def format_markdown(papers: List[dict], query: str) -> str:
     """将论文格式化为 Markdown。"""
     lines = [
         f"# arXiv 搜索结果",

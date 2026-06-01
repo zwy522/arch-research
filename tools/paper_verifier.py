@@ -1,3 +1,4 @@
+from typing import List, Optional
 #!/usr/bin/env python3
 """
 论文验证工具：检查引用、声明和格式。
@@ -14,7 +15,7 @@ import sys
 from pathlib import Path
 
 
-def check_structure(content: str, strict: bool = False) -> list[dict]:
+def check_structure(content: str, strict: bool = False) -> List[dict]:
     """检查论文章节结构。"""
     issues = []
 
@@ -43,7 +44,7 @@ def check_structure(content: str, strict: bool = False) -> list[dict]:
     return issues
 
 
-def check_citations(content: str) -> list[dict]:
+def check_citations(content: str) -> List[dict]:
     """检查引用格式和一致性。"""
     issues = []
 
@@ -87,7 +88,7 @@ def check_citations(content: str) -> list[dict]:
     return issues
 
 
-def check_figures(content: str) -> list[dict]:
+def check_figures(content: str) -> List[dict]:
     """检查图表引用和标题。"""
     issues = []
 
@@ -105,7 +106,7 @@ def check_figures(content: str) -> list[dict]:
     return issues
 
 
-def check_tables(content: str) -> list[dict]:
+def check_tables(content: str) -> List[dict]:
     """检查表格格式。"""
     issues = []
 
@@ -123,7 +124,7 @@ def check_tables(content: str) -> list[dict]:
     return issues
 
 
-def check_claims(content: str) -> list[dict]:
+def check_claims(content: str) -> List[dict]:
     """检查无支持的声明。"""
     issues = []
 
@@ -151,7 +152,7 @@ def check_claims(content: str) -> list[dict]:
     return issues
 
 
-def format_report(issues: list[dict], file_path: str) -> str:
+def format_report(issues: List[dict], file_path: str) -> str:
     """格式化验证报告。"""
     lines = [
         f"# 论文验证报告",

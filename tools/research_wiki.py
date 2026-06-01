@@ -1,3 +1,4 @@
+from typing import List, Optional
 #!/usr/bin/env python3
 """
 持久化研究知识库管理工具。
@@ -68,7 +69,7 @@ def load_index() -> dict:
     return {"papers": 0, "ideas": 0, "results": 0}
 
 
-def search_wiki(query: str) -> list[dict]:
+def search_wiki(query: str) -> List[dict]:
     """按关键词搜索知识库条目。"""
     results = []
     query_lower = query.lower()
@@ -90,7 +91,7 @@ def search_wiki(query: str) -> list[dict]:
     return results
 
 
-def format_entries(entries: list[dict]) -> str:
+def format_entries(entries: List[dict]) -> str:
     """将条目格式化为 Markdown。"""
     lines = [f"# 研究知识库 — 搜索结果", f"", f"- **找到条目数**: {len(entries)}", f""]
 

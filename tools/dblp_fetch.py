@@ -1,3 +1,4 @@
+from typing import List, Optional
 #!/usr/bin/env python3
 """
 DBLP 论文检索工具，用于顶级计算机体系结构会议论文集。
@@ -27,8 +28,8 @@ VENUE_KEYS = {
 }
 
 
-def fetch_papers(venues: list[str], year: int = None, keyword: str = None,
-                 max_results: int = 30) -> list[dict]:
+def fetch_papers(venues: List[str], year: int = None, keyword: str = None,
+                 max_results: int = 30) -> List[dict]:
     """从 DBLP 获取论文。"""
     papers = []
 
@@ -95,7 +96,7 @@ def fetch_papers(venues: list[str], year: int = None, keyword: str = None,
     return unique
 
 
-def format_markdown(papers: list[dict], venues: list[str], year: int) -> str:
+def format_markdown(papers: List[dict], venues: List[str], year: int) -> str:
     """将论文格式化为 Markdown。"""
     lines = [
         f"# DBLP 搜索结果",
