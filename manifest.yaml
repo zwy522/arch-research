@@ -1,0 +1,48 @@
+name: arch-research
+version: 1.0.0
+description: >
+  arch-research 技能的静态/动态分层声明式清单。
+  SKILL.md 使用此文件决定为给定研究请求加载哪些片段。
+  主轴是目标会议（HPCA/ISCA/MICRO/ASPLOS/DAC），
+  它是 write/review/rebuttal 阶段的阻塞门控。
+  领域知识、模拟器参考和基准测试详情等大量内容保留在按需加载的引用中。
+
+always_load:
+  - static/core/contract.md
+  - static/core/stance.md
+  - static/core/domain-knowledge.md
+
+axes:
+  conference:
+    detect: |
+      阻塞门控（仅 write/review/rebuttal 阶段）。从用户的明确选择或
+      实验计划中确定目标会议。如果用户未明确选择且阶段需要会议，
+      只问一个简洁的问题 — "目标会议？（HPCA/ISCA/MICRO/ASPLOS/DAC）"
+      — 然后停止。不要默认、猜测或在没有会议的情况下撰写。
+      对于 survey/ideate/plan/execute/wiki 阶段，会议选择是可选的。
+    values:
+      hpca:   static/fragments/conferences/hpca.md
+      isca:   static/fragments/conferences/isca.md
+      micro:  static/fragments/conferences/micro.md
+      asplos: static/fragments/conferences/asplos.md
+      dac:    static/fragments/conferences/dac.md
+    multi: false
+
+references:
+  on_demand:
+    - condition: 用户询问应选择哪个会议，或需要比较会议
+      path: references/conference-selection.md
+    - condition: 选择或配置模拟器（gem5、Sniper、ChampSim 等）
+      path: references/simulators.md
+    - condition: 选择基准测试（SPEC CPU2017、PARSEC、GAP、MLPerf 等）
+      path: references/benchmarks.md
+    - condition: 评估或评分研究创意的新颖性和影响力
+      path: references/idea-evaluation.md
+    - condition: 设计实验、消融研究或评估方法论
+      path: references/experiment-design.md
+    - condition: 撰写相关工作部分
+      path: references/related-work-guide.md
+    - condition: 起草审稿回复
+      path: references/rebuttal-playbook.md
+    - condition: 论文最终润色、图表格式化或投稿准备
+      path: references/paper-polish.md
